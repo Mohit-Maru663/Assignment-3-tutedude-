@@ -1,20 +1,17 @@
-document.getElementById("greetBtn").addEventListener("click",function(){
-    const name=document.getElementById("nameInput").value.trim();
-    const header=document.getElementById("header");
+const greetBtn = document.getElementById('greetBtn');
+    const nameInput = document.getElementById('nameInput');
+    const header = document.getElementById('header');
 
-    if(name!==" "){
-        header.textContent="Hello, "+name;
-    }
-    else{
-        header.textContent="Hello"
-    }
-});
+    greetBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+      header.textContent = name ? `Hello, ${name}` : 'Hello';
+    });
 
- const boxes = document.querySelectorAll(".box");
-        boxes.forEach(box => {
-            box.addEventListener("click", function () {
-                const color = this.getAttribute("data-color");
-                this.style.backgroundColor = color;
-            });
-        });
-
+   
+    const boxes = document.querySelectorAll('.box');
+    boxes.forEach(box => {
+      box.addEventListener('click', (e) => {
+        const color = box.dataset.color;        
+        box.style.backgroundColor = color;
+      });
+    });
